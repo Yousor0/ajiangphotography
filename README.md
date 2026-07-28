@@ -2,7 +2,7 @@
 
 A modern, interactive photography portfolio website built to showcase my personal/professional photography work across multiple categories. Features a responsive image gallery system powered by AWS S3 and a custom editorial aesthetic.
 
-![Portfolio Demo](contet/showcase.gif)
+![Portfolio Demo](/content/showcase.gif)
 
 ---
 
