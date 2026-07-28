@@ -5,10 +5,14 @@ async function fetchManifest() {
   return response.json();
 }
 
+function toImage(item) {
+  return { url: `${S3_BASE}/${item.key}`, key: item.key };
+}
+
 export async function getImagesFromFolder(folder) {
   const manifest = await fetchManifest();
   const items = manifest[folder] ?? [];
-  return items.map((item) => `${S3_BASE}/${item.key}`);
+  return items.map(toImage);
 }
 
 export async function getImagesFromSubfolder(subfolder) {
@@ -18,7 +22,7 @@ export async function getImagesFromSubfolder(subfolder) {
   return items
     .filter((item) => item.key.startsWith(subfolder + "/"))
     .sort((a, b) => new Date(b.lastModified) - new Date(a.lastModified))
-    .map((item) => `${S3_BASE}/${item.key}`);
+    .map(toImage);
 }
 
 export async function getAllImages(excludeFolders = []) {
@@ -28,13 +32,10 @@ export async function getAllImages(excludeFolders = []) {
   for (const [folder, items] of Object.entries(manifest)) {
     if (excludeFolders.includes(folder)) continue;
     for (const item of items) {
-      all.push({
-        url: `${S3_BASE}/${item.key}`,
-        lastModified: new Date(item.lastModified),
-      });
+      all.push({ ...toImage(item), lastModified: new Date(item.lastModified) });
     }
   }
 
   all.sort((a, b) => b.lastModified - a.lastModified);
-  return all.map((item) => item.url);
+  return all.map(({ url, key }) => ({ url, key }));
 }

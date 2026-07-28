@@ -10,7 +10,7 @@ import { motion } from "framer-motion";
 
 function OpenImage({ images, initialIndex, onClose }) {
   const [index, setIndex] = useState(initialIndex);
-  const url = images[index];
+  const url = images[index].url;
   const hasPrev = index > 0;
   const hasNext = index < images.length - 1;
 

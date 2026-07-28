@@ -32,19 +32,19 @@ export default function MasonaryGrid({ images }) {
   const numColumns = useColumnCount();
 
   const columns = Array.from({ length: numColumns }, () => []);
-  images.forEach((url, i) => columns[i % numColumns].push(url));
+  images.forEach((image, i) => columns[i % numColumns].push(image));
 
   return (
     <>
       <div className="flex gap-2 px-5 sm:px-20 pt-5" aria-label="Photo gallery">
         {columns.map((colImages, colIndex) => (
           <div key={colIndex} className="flex-1 flex flex-col gap-2">
-            {colImages.map((url, index) => (
+            {colImages.map((image, index) => (
               <GridImage
-                key={url}
-                url={url}
+                key={image.key}
+                image={image}
                 index={index}
-                onClick={() => setSelectedIndex(images.indexOf(url))}
+                onClick={() => setSelectedIndex(images.indexOf(image))}
               />
             ))}
           </div>

@@ -28,7 +28,7 @@ export default function ImageCarousel() {
       <AnimatePresence>
         <motion.img
           key={currentImageIndex}
-          src={images[currentImageIndex]}
+          src={images[currentImageIndex].url}
           alt={`background ${currentImageIndex}`}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}

@@ -127,6 +127,10 @@ Create a `.env` file in the project root:
 
 ```env
 VITE_S3_BASE_URL=https://your-bucket-name.s3.your-region.amazonaws.com
+
+# Optional, see "Image Resizing (Thumbnails)" below
+VITE_IMAGE_RESIZE_URL=https://your-distribution-id.cloudfront.net
+VITE_S3_BUCKET_NAME=your-bucket-name
 ```
 
 The S3 bucket must contain a `manifest.json` at its root with the following shape:
@@ -166,6 +170,33 @@ npm run lint      # Run ESLint
 5. Set `VITE_S3_BASE_URL` to your bucket (or CloudFront) base URL.
 
 > The manifest pattern was chosen deliberately: it replaces per-folder `ListObjectsV2` API calls with a single HTTP GET, cutting S3 request costs and improving initial load time.
+
+---
+
+## Image Resizing (Thumbnails)
+
+By default, the masonry grid downloads the same full-resolution originals used in the lightbox — for DSLR photos that's several MB per image just to render a small grid tile. To serve small, compressed thumbnails in the grid while keeping full quality in the lightbox, deploy [AWS Serverless Image Handler](https://aws.amazon.com/solutions/implementations/serverless-image-handler/), which resizes images from your existing S3 bucket on request and caches the result at the CloudFront edge (no code/infra you have to maintain beyond the CloudFormation stack).
+
+**Setup:**
+
+1. Launch the stack from the [Serverless Image Handler implementation guide](https://aws.amazon.com/solutions/implementations/serverless-image-handler/) (one-click "Launch in the AWS Console" CloudFormation template).
+2. Set the `SourceBuckets` parameter to your existing photo bucket's name (the same one behind `VITE_S3_BASE_URL`).
+3. Set `EnableSignature` to `No` — the bucket is already public-read, and signing requires a secret that can't safely live in frontend code.
+4. Optionally set `AutoWebP` to `Yes` so browsers that support WebP get it automatically.
+5. After the stack finishes deploying, copy the CloudFront domain from the stack outputs (`ApiEndpoint`), e.g. `https://d111111abcdef8.cloudfront.net`.
+6. Set these two environment variables (in `.env` locally, and in your Vercel project settings for production):
+   ```env
+   VITE_IMAGE_RESIZE_URL=https://d111111abcdef8.cloudfront.net
+   VITE_S3_BUCKET_NAME=your-bucket-name
+   ```
+
+Until both variables are set, `getThumbnailUrl` (in `src/lib/imageResize.js`) returns `null` and `GridImage` falls back to the full-resolution URL, so the site keeps working without this stack — just without the bandwidth savings.
+
+Once configured:
+
+- **Grid tiles** (`GridImage.jsx`) request a 640px-wide WebP thumbnail through the resize endpoint.
+- **The lightbox** (`ImagePreview.jsx`) always loads the original full-resolution file directly from S3 — resizing is never applied there.
+- **The lightbox unmounts on close** — clicking off calls `onClose`, which removes the `<img>` from the DOM entirely (`MasonaryGrid.jsx` wraps it in `AnimatePresence`), so the full-resolution image is released rather than staying loaded in the background.
 
 ---
 

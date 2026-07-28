@@ -1,8 +1,12 @@
 import { useState } from "react";
 import { motion, useMotionValue, useVelocity, useSpring } from "framer-motion";
+import { getThumbnailUrl } from "../../lib/imageResize";
 
-export default function GridImage({ url, index, onClick }) {
+export default function GridImage({ image, index, onClick }) {
   const [loaded, setLoaded] = useState(false);
+  const [thumbFailed, setThumbFailed] = useState(false);
+
+  const thumbSrc = thumbFailed ? image.url : (getThumbnailUrl(image.key) ?? image.url);
 
   const mouseX = useMotionValue(0);
   const velocityX = useVelocity(mouseX);
@@ -29,12 +33,15 @@ export default function GridImage({ url, index, onClick }) {
       initial={{ opacity: 0 }}
       animate={{ opacity: loaded ? 1 : 0 }}
       transition={{ duration: 0.25, ease: "easeInOut" }}
-      src={url}
+      src={thumbSrc}
       alt={`Image ${index + 1}`}
       className="w-full block will-change-transform transform-gpu cursor-pointer"
       loading="lazy"
       decoding="async"
       onLoad={() => setLoaded(true)}
+      onError={() => {
+        if (!thumbFailed) setThumbFailed(true);
+      }}
       onClick={onClick}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
