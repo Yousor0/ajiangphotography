@@ -96,6 +96,7 @@ export default function MasonryGrid({ images, layout = "default" }) {
                         image={image}
                         index={i}
                         aspect={aspect}
+                        stagger={k}
                         // Each photo's rendered width, so the browser picks a sensible size.
                         sizes={`${Math.ceil(aspect * row.height)}px`}
                         // flex-grow is scaled up: grow values summing to under 1 would leave the row short.
@@ -118,6 +119,7 @@ export default function MasonryGrid({ images, layout = "default" }) {
                 image={image}
                 index={i}
                 aspect={aspects[i]}
+                stagger={i % 4}
                 sizes="33vw"
                 style={{
                   flex: `${Math.round(aspects[i] * 1000)} 1 ${Math.round(aspects[i] * 280)}px`,

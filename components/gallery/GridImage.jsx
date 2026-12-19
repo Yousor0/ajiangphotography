@@ -15,7 +15,20 @@ import { gridUrl } from "@/lib/imageUrls";
 // usually finished loading by the time it scrolls into view.
 const PRELOAD_MARGIN = "400px 0px";
 
-export default function GridImage({ image, index, aspect, sizes, style, onOpen }) {
+// "Float up" reveal: each photo rises 200px into place while fading in, with an
+// expo ease-out, and photos later in a row start slightly later and settle slower.
+const EASE_OUT_EXPO = [0.16, 1, 0.3, 1];
+const RISE_PX = 200;
+
+export default function GridImage({
+  image,
+  index,
+  aspect,
+  sizes,
+  style,
+  stagger = 0,
+  onOpen,
+}) {
   const frameRef = useRef(null);
   // Mount the <img> only once the frame is near the viewport. Photos further
   // down the page are never requested until the visitor scrolls to them.
@@ -52,36 +65,47 @@ export default function GridImage({ image, index, aspect, sizes, style, onOpen }
     <div
       ref={frameRef}
       // The frame holds the photo's exact shape before it loads, so nothing shifts.
-      className="relative min-w-0 bg-neutral-200/70 hover:z-10 focus-within:z-10"
+      className="relative min-w-0 hover:z-10 focus-within:z-10"
       style={{ aspectRatio: aspect, ...style }}
     >
       <motion.div
-        role="button"
-        tabIndex={0}
-        aria-label={`Open photo ${index + 1}`}
-        whileHover={{
-          scale: 1.03,
-          translateY: -2,
-          boxShadow: "0px 5px 5px rgba(0,0,0,0.1)",
+        className="absolute inset-0"
+        initial={{ opacity: 0, y: RISE_PX }}
+        animate={visible ? { opacity: 1, y: 0 } : { opacity: 0, y: RISE_PX }}
+        transition={{
+          y: {
+            duration: 0.5 + 0.1 * stagger,
+            delay: 0.12 * stagger,
+            ease: EASE_OUT_EXPO,
+          },
+          opacity: {
+            duration: 0.25 + 0.1 * stagger,
+            delay: 0.12 * stagger,
+            ease: "linear",
+          },
         }}
-        className="absolute inset-0 cursor-pointer will-change-transform transform-gpu outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2 focus-visible:ring-offset-[#f1f1f1]"
-        onClick={onOpen}
-        onKeyDown={handleKeyDown}
-        onMouseMove={handleMouseMove}
-        onMouseLeave={handleMouseLeave}
-        style={{ rotate }}
       >
-        {nearViewport && (
-          <motion.div
-            className="absolute inset-0"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: visible ? 1 : 0 }}
-            transition={{ duration: 0.45, ease: "easeOut" }}
-          >
-            {/*
+        <motion.div
+          role="button"
+          tabIndex={0}
+          aria-label={`Open photo ${index + 1}`}
+          whileHover={{
+            scale: 1.03,
+            translateY: -2,
+            boxShadow: "0px 5px 5px rgba(0,0,0,0.1)",
+          }}
+          className="absolute inset-0 bg-neutral-200/70 cursor-pointer will-change-transform transform-gpu outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2 focus-visible:ring-offset-[#f1f1f1]"
+          onClick={onOpen}
+          onKeyDown={handleKeyDown}
+          onMouseMove={handleMouseMove}
+          onMouseLeave={handleMouseLeave}
+          style={{ rotate }}
+        >
+          {nearViewport && (
+            /*
               The -grid file is already an 800px WebP, so it is served straight
               from R2 (unoptimized) instead of going through Vercel Image Optimization.
-            */}
+            */
             <Image
               src={gridUrl(image.key)}
               alt=""
@@ -95,8 +119,8 @@ export default function GridImage({ image, index, aspect, sizes, style, onOpen }
               onError={() => setLoaded(true)}
               className="object-cover"
             />
-          </motion.div>
-        )}
+          )}
+        </motion.div>
       </motion.div>
     </div>
   );
