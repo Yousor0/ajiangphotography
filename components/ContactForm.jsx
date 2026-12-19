@@ -32,7 +32,7 @@ export default function ContactForm() {
       <input type="checkbox" name="botcheck" className="hidden" />
 
       <div className="flex flex-col ">
-        <span className="text-lg font-medium -mb-1">NAME</span>
+        <span className="text-lg font-medium ">NAME</span>
         <div className="flex gap-4 justify-between">
           <div className="flex flex-col flex-1">
             <label htmlFor="firstName" className="text-xs font-light">
