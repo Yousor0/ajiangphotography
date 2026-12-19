@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faX,
@@ -10,6 +10,7 @@ import {
 import AnimatedLetters from "../animations/AnimatedLetters";
 import { fullUrl } from "@/lib/imageUrls";
 import { motion } from "framer-motion";
+import { createPortal } from "react-dom";
 
 function Lightbox({ images, initialIndex, onClose }) {
   const [index, setIndex] = useState(initialIndex);
@@ -27,13 +28,35 @@ function Lightbox({ images, initialIndex, onClose }) {
     });
   }, [index, images]);
 
+  // Swipe left/right anywhere in the lightbox to go next/previous
+  // (touch-screen laptops and tablets).
+  const touchStart = useRef(null);
+  const onTouchStart = (e) => {
+    const t = e.touches[0];
+    touchStart.current = { x: t.clientX, y: t.clientY };
+  };
+  const onTouchEnd = (e) => {
+    if (!touchStart.current) return;
+    const t = e.changedTouches[0];
+    const dx = t.clientX - touchStart.current.x;
+    const dy = t.clientY - touchStart.current.y;
+    touchStart.current = null;
+    // Mostly-horizontal swipe of at least 50px.
+    if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    if (dx < 0) next();
+    else prev();
+  };
+
   const prev = () => setIndex((i) => Math.max(0, i - 1));
   const next = () => setIndex((i) => Math.min(images.length - 1, i + 1));
 
   useEffect(() => {
     document.body.style.overflow = "hidden";
+    // Stop a sideways swipe from triggering the browser's back/forward gesture.
+    document.documentElement.style.overscrollBehaviorX = "none";
     return () => {
       document.body.style.overflow = "";
+      document.documentElement.style.overscrollBehaviorX = "";
     };
   }, []);
 
@@ -48,13 +71,18 @@ function Lightbox({ images, initialIndex, onClose }) {
     return () => window.removeEventListener("keydown", onKey);
   }, [images.length, onClose]);
 
-  return (
+  // Rendered into <body> so it sits above the sticky site header. Inside the
+  // gallery it was trapped in the page's stacking context, so the header
+  // (and the open mobile menu) showed on top of it and took taps.
+  return createPortal(
     <motion.div
-      className="fixed inset-0 bg-white z-200 grid  gap-4 pb-5  pt-10 sm:pt-9"
+      className="fixed inset-0 bg-white z-200 grid  gap-4 pb-5  pt-10 sm:pt-9 touch-pan-y"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.25, ease: "easeOut" }}
+      onTouchStart={onTouchStart}
+      onTouchEnd={onTouchEnd}
     >
       {/* Header */}
       <div className="flex flex-col  items-center px-0 sm:flex-row sm:items-end sm:px-20 w-screen">
@@ -113,7 +141,8 @@ function Lightbox({ images, initialIndex, onClose }) {
           next <FontAwesomeIcon icon={faAngleRight} />
         </motion.span>
       </motion.div>
-    </motion.div>
+    </motion.div>,
+    document.body,
   );
 }
 

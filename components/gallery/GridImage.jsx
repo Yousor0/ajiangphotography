@@ -94,7 +94,7 @@ export default function GridImage({
             translateY: -2,
             boxShadow: "0px 5px 5px rgba(0,0,0,0.1)",
           }}
-          className="absolute inset-0 bg-neutral-200/70 cursor-pointer will-change-transform transform-gpu outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2 focus-visible:ring-offset-[#f1f1f1]"
+          className="absolute inset-0 bg-neutral-200/70 sm:cursor-pointer will-change-transform transform-gpu outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2 focus-visible:ring-offset-[#f1f1f1]"
           onClick={onOpen}
           onKeyDown={handleKeyDown}
           onMouseMove={handleMouseMove}
