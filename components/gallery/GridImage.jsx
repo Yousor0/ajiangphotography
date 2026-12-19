@@ -15,10 +15,9 @@ import { gridUrl } from "@/lib/imageUrls";
 // usually finished loading by the time it scrolls into view.
 const PRELOAD_MARGIN = "400px 0px";
 
-// "Float up" reveal: each photo rises 200px into place while fading in, with an
-// expo ease-out, and photos later in a row start slightly later and settle slower.
-const EASE_OUT_EXPO = [0.16, 1, 0.3, 1];
-const RISE_PX = 200;
+// Reveal: each photo fades in where it sits (no movement). Photos later in a
+// row start slightly later, so a row fades in from left to right.
+const FADE_SECONDS = 0.6;
 
 export default function GridImage({
   image,
@@ -70,19 +69,12 @@ export default function GridImage({
     >
       <motion.div
         className="absolute inset-0"
-        initial={{ opacity: 0, y: RISE_PX }}
-        animate={visible ? { opacity: 1, y: 0 } : { opacity: 0, y: RISE_PX }}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: visible ? 1 : 0 }}
         transition={{
-          y: {
-            duration: 0.5 + 0.1 * stagger,
-            delay: 0.12 * stagger,
-            ease: EASE_OUT_EXPO,
-          },
-          opacity: {
-            duration: 0.25 + 0.1 * stagger,
-            delay: 0.12 * stagger,
-            ease: "linear",
-          },
+          duration: FADE_SECONDS,
+          delay: 0.12 * stagger,
+          ease: "easeOut",
         }}
       >
         <motion.div
