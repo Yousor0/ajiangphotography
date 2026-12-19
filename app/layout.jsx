@@ -1,4 +1,4 @@
-import { Bebas_Neue, Nunito } from "next/font/google";
+import { Bebas_Neue } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 
@@ -7,13 +7,6 @@ const bebas = Bebas_Neue({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-bebas",
-});
-
-const nunito = Nunito({
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  display: "swap",
-  variable: "--font-nunito",
 });
 
 // General Sans (Fontshare, ITF Free Font License). One variable file covers
@@ -38,7 +31,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${bebas.variable} ${nunito.variable} ${generalSans.variable}`}>
+    <html lang="en" className={`${bebas.variable} ${generalSans.variable}`}>
       <body>{children}</body>
     </html>
   );
