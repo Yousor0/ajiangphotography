@@ -85,7 +85,7 @@ ajiang-photography/
 │   ├── layout.jsx           # Fonts (next/font), metadata, global CSS
 │   ├── latestworks/         # / redirects here (see next.config.mjs)
 │   ├── people/  travel/  creativeworks/
-│   ├── graduation/          # /graduation, /graduation/solos, /graduation/groups
+│   ├── graduations/         # /graduations, /graduations/solos, /graduations/groups
 │   ├── about/  contact/
 │   ├── not-found.jsx        # Real 404s
 │   └── robots.js            # Disallows AI training crawlers (advisory)

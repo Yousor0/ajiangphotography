@@ -12,9 +12,9 @@ export default function Navbar() {
 
   const isLatest = pathname === "/latestworks";
   const isGraduation =
-    pathname === "/graduation" ||
-    pathname === "/graduation/solos" ||
-    pathname === "/graduation/groups";
+    pathname === "/graduations" ||
+    pathname === "/graduations/solos" ||
+    pathname === "/graduations/groups";
   const isPeople = pathname === "/people";
   const isTravel = pathname === "/travel";
   const isAbout = pathname === "/about";
@@ -108,17 +108,17 @@ export default function Navbar() {
                     <div className="px-4">
                       <Button
                         text="ALL"
-                        to="/graduation"
+                        to="/graduations"
                         className="flex items-center justify-center py-1 mt-2"
                       />
                       <Button
                         text="SOLOS"
-                        to="/graduation/solos"
+                        to="/graduations/solos"
                         className="flex items-center justify-center py-1 mt-2"
                       />
                       <Button
                         text="GROUPS"
-                        to="/graduation/groups"
+                        to="/graduations/groups"
                         className="flex items-center justify-center py-1 my-1"
                       />
                     </div>
@@ -193,10 +193,10 @@ export default function Navbar() {
           className="relative inline-block"
         >
           <Button
-            text="GRADUATION"
+            text="GRADUATIONS"
             variant={isGraduation ? "active" : "primary"}
             className="pl-4 pr-6 "
-            to="/graduation"
+            to="/graduations"
           />
 
           <AnimatePresence>
@@ -210,12 +210,12 @@ export default function Navbar() {
               >
                 <Button
                   text="SOLOS"
-                  to="/graduation/solos"
+                  to="/graduations/solos"
                   className="pl-3  text-left"
                 />
                 <Button
                   text="GROUPS"
-                  to="/graduation/groups"
+                  to="/graduations/groups"
                   className="pl-3  text-left "
                 />
                 <Button
