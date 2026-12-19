@@ -1,13 +1,20 @@
 "use client";
 
-import { Mail } from "lucide-react";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { config } from "@fortawesome/fontawesome-svg-core";
+import "@fortawesome/fontawesome-svg-core/styles.css";
 import {
-  InstagramIcon,
-  GithubIcon,
-  LinkedinIcon,
-} from "./icons/BrandIcons";
+  faInstagram,
+  faGithub,
+  faLinkedin,
+} from "@fortawesome/free-brands-svg-icons";
+import { faEnvelope } from "@fortawesome/free-regular-svg-icons";
 import { motion } from "framer-motion";
 import { useState } from "react";
+
+// Load Font Awesome's CSS with the page so icons are sized correctly on the
+// first paint, instead of flashing large before its runtime CSS is injected.
+config.autoAddCss = false;
 
 export default function SocialMediaIcon({ className = "" }) {
   const [hovered, setHovered] = useState(null);
@@ -16,22 +23,22 @@ export default function SocialMediaIcon({ className = "" }) {
     {
       id: "instagram",
       href: "https://www.instagram.com/ajiang.photography/",
-      icon: <InstagramIcon size="1em" />,
+      icon: <FontAwesomeIcon icon={faInstagram} />,
     },
     {
       id: "linkedin",
       href: "https://www.linkedin.com/in/jkeshao/",
-      icon: <LinkedinIcon size="1em" />,
+      icon: <FontAwesomeIcon icon={faLinkedin} />,
     },
     {
       id: "github",
       href: "https://github.com/Yousor0",
-      icon: <GithubIcon size="1em" />,
+      icon: <FontAwesomeIcon icon={faGithub} />,
     },
     {
       id: "email",
       href: "mailto:andrewjiang.photos@gmail.com",
-      icon: <Mail size="1em" />,
+      icon: <FontAwesomeIcon icon={faEnvelope} />,
     },
   ];
 
