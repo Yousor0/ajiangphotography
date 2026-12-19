@@ -3,7 +3,7 @@
 import { motion, AnimatePresence } from "framer-motion";
 import Button from "./Button";
 import { useState } from "react";
-import { FaBars, FaTimes } from "react-icons/fa";
+import { Menu, X } from "lucide-react";
 import { usePathname } from "next/navigation";
 
 export default function Navbar() {
@@ -45,7 +45,7 @@ export default function Navbar() {
                 transition={{ duration: 0.2 }}
                 className="flex items-center gap-1"
               >
-                Close <FaTimes className="inline align-middle ml-1" />
+                Close <X size="1em" className="inline align-middle ml-1" />
               </motion.span>
             ) : (
               <motion.span
@@ -58,7 +58,7 @@ export default function Navbar() {
                 transition={{ duration: 0.2 }}
                 className="flex items-center gap-1"
               >
-                Menu <FaBars className="inline align-middle ml-1" />
+                Menu <Menu size="1em" className="inline align-middle ml-1" />
               </motion.span>
             )}
           </AnimatePresence>

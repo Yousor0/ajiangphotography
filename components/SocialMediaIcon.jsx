@@ -1,11 +1,11 @@
 "use client";
 
+import { Mail } from "lucide-react";
 import {
-  FaInstagram,
-  FaGithub,
-  FaLinkedin,
-  FaRegEnvelope,
-} from "react-icons/fa";
+  InstagramIcon,
+  GithubIcon,
+  LinkedinIcon,
+} from "./icons/BrandIcons";
 import { motion } from "framer-motion";
 import { useState } from "react";
 
@@ -16,22 +16,22 @@ export default function SocialMediaIcon({ className = "" }) {
     {
       id: "instagram",
       href: "https://www.instagram.com/ajiang.photography/",
-      icon: <FaInstagram />,
+      icon: <InstagramIcon size="1em" />,
     },
     {
       id: "linkedin",
       href: "https://www.linkedin.com/in/jkeshao/",
-      icon: <FaLinkedin />,
+      icon: <LinkedinIcon size="1em" />,
     },
     {
       id: "github",
       href: "https://github.com/Yousor0",
-      icon: <FaGithub />,
+      icon: <GithubIcon size="1em" />,
     },
     {
       id: "email",
       href: "mailto:andrewjiang.photos@gmail.com",
-      icon: <FaRegEnvelope />,
+      icon: <Mail size="1em" />,
     },
   ];
 
