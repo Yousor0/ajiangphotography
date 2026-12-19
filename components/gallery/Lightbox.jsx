@@ -12,6 +12,33 @@ import { fullUrl } from "@/lib/imageUrls";
 import { motion } from "framer-motion";
 import { createPortal } from "react-dom";
 
+// true: "‹ prev  ✕ close  next ›"   false: icons only "‹  ✕  ›"
+const SHOW_LABELS = true;
+
+function NavButton({ label, icon, iconAfter = false, enabled, onClick }) {
+  const iconEl = <FontAwesomeIcon icon={icon} className="w-3.5 h-3.5" />;
+  return (
+    <motion.button
+      type="button"
+      aria-label={label}
+      disabled={!enabled}
+      onClick={onClick}
+      whileHover={enabled ? { scale: 1.05, y: -3 } : {}}
+      className={`inline-flex items-center justify-center gap-1.5 h-9 leading-none lowercase ${
+        SHOW_LABELS ? "px-3" : "w-9"
+      } ${
+        enabled
+          ? "cursor-pointer text-[#545454] hover:text-white hover:bg-neutral-900"
+          : "text-neutral-300 cursor-default"
+      }`}
+    >
+      {!iconAfter && iconEl}
+      {SHOW_LABELS && <span>{label}</span>}
+      {iconAfter && iconEl}
+    </motion.button>
+  );
+}
+
 function Lightbox({ images, initialIndex, onClose }) {
   const [index, setIndex] = useState(initialIndex);
   const url = fullUrl(images[index].key);
@@ -107,36 +134,27 @@ function Lightbox({ images, initialIndex, onClose }) {
         transition={{ duration: 0.25, ease: "easeOut" }}
       />
 
-      {/* Prev / Next */}
+      {/* Prev / Close / Next: same height, centred on one line */}
       <motion.div
-        className="flex items-center justify-center gap-5 px-10 sm:px-20"
+        className="flex items-center justify-center gap-4 px-10 sm:px-20"
         initial={{ scale: 0.95 }}
         animate={{ scale: 1 }}
         transition={{ duration: 0.25, ease: "easeOut" }}
       >
-        <motion.span
-          className={`flex items-center lowercase pl-2 pr-4  ${hasPrev ? "cursor-pointer text-[#545454] hover:text-white hover:bg-neutral-900" : "text-neutral-300 cursor-default"}`}
-          whileHover={hasPrev ? { scale: 1.05, y: -3 } : {}}
+        <NavButton
+          label="prev"
+          icon={faAngleLeft}
+          enabled={hasPrev}
           onClick={prev}
-        >
-          <FontAwesomeIcon icon={faAngleLeft} /> prev
-        </motion.span>
-        <motion.button
-          type="button"
-          aria-label="Close"
-          className="flex items-center justify-center w-9 h-9 cursor-pointer text-[#545454] hover:text-white hover:bg-neutral-900"
-          whileHover={{ scale: 1.05, y: -3 }}
-          onClick={onClose}
-        >
-          <FontAwesomeIcon icon={faX} />
-        </motion.button>
-        <motion.span
-          className={`flex items-center lowercase pr-2 pl-4  justify-end ${hasNext ? "cursor-pointer text-[#545454] hover:text-white hover:bg-neutral-900" : "text-neutral-300 cursor-default"}`}
-          whileHover={hasNext ? { scale: 1.05, y: -3 } : {}}
+        />
+        <NavButton label="close" icon={faX} enabled onClick={onClose} />
+        <NavButton
+          label="next"
+          icon={faAngleRight}
+          iconAfter
+          enabled={hasNext}
           onClick={next}
-        >
-          next <FontAwesomeIcon icon={faAngleRight} />
-        </motion.span>
+        />
       </motion.div>
     </motion.div>,
     document.body,
