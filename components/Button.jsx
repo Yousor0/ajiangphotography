@@ -14,7 +14,7 @@ export default function Button({
   const defaultStyles = {
     primary: "text-[#545454] lowercase hover:text-white hover:bg-neutral-900 ",
     active:
-      "text-[#000000] font-bold lowercase hover:text-white hover:bg-neutral-900",
+      "text-[#000000] font-medium lowercase hover:text-white hover:bg-neutral-900",
     secondary:
       "border border-white/70 font-medium text-white/70 hover:bg-white hover:text-black hover:shadow-[0_0_5px_#fff] text-lg px-4 py-1 text-center",
     action:
