@@ -14,6 +14,17 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuOpenRef = useRef(false);
   menuOpenRef.current = menuOpen;
+  const menuBaseline = useRef(null);
+
+  // Record where the page settles after the menu's 0.5s open animation.
+  useEffect(() => {
+    menuBaseline.current = null;
+    if (!menuOpen) return;
+    const t = setTimeout(() => {
+      menuBaseline.current = window.scrollY;
+    }, 600);
+    return () => clearTimeout(t);
+  }, [menuOpen]);
 
   useEffect(() => {
     return scrollY.on("change", (latest) => {
@@ -23,6 +34,15 @@ export default function Header() {
         // like "scrolling down" and hid the whole header. Keep it visible
         // while the menu is open.
         setHidden(false);
+        // Once the open animation has settled, a real scroll down past the
+        // settled position closes the menu (backup for the gesture listeners
+        // below, e.g. iOS momentum scrolling).
+        if (
+          menuBaseline.current !== null &&
+          latest > menuBaseline.current + 10
+        ) {
+          setMenuOpen(false);
+        }
       } else if (latest <= 0) {
         // Always visible at top
         setHidden(false);
@@ -72,6 +92,7 @@ export default function Header() {
         position: "sticky",
         top: 0,
         zIndex: 100,
+        pointerEvents: hidden ? "none" : "auto",
       }}
       transition={{ duration: 0.3, ease: "easeInOut" }}
       className="pt-10 sm:pt-15 pb-0 sm:pb-10 flex flex-col gap-3 bg-white left-0 w-full z-50 shadow-sm"

@@ -10,6 +10,7 @@ import {
 import AnimatedLetters from "../animations/AnimatedLetters";
 import { fullUrl } from "@/lib/imageUrls";
 import { motion } from "framer-motion";
+import { createPortal } from "react-dom";
 
 function Lightbox({ images, initialIndex, onClose }) {
   const [index, setIndex] = useState(initialIndex);
@@ -48,7 +49,10 @@ function Lightbox({ images, initialIndex, onClose }) {
     return () => window.removeEventListener("keydown", onKey);
   }, [images.length, onClose]);
 
-  return (
+  // Rendered into <body> so it sits above the sticky site header. Inside the
+  // gallery it was trapped in the page's stacking context, so the header
+  // (and the open mobile menu) showed on top of it and took taps.
+  return createPortal(
     <motion.div
       className="fixed inset-0 bg-white z-200 grid  gap-4 pb-5  pt-10 sm:pt-9"
       initial={{ opacity: 0 }}
@@ -113,7 +117,8 @@ function Lightbox({ images, initialIndex, onClose }) {
           next <FontAwesomeIcon icon={faAngleRight} />
         </motion.span>
       </motion.div>
-    </motion.div>
+    </motion.div>,
+    document.body,
   );
 }
 
