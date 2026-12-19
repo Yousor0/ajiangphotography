@@ -37,6 +37,33 @@ export default function Header() {
     });
   }, [scrollY]);
 
+  // While the mobile menu is open, a scroll-down gesture closes it.
+  // We listen to the gesture itself (finger drag / wheel) rather than the
+  // scroll position, because opening the menu shifts the scroll position on
+  // its own and that must not close it again.
+  useEffect(() => {
+    if (!menuOpen) return;
+    let startY = null;
+    const close = () => setMenuOpen(false);
+    const onTouchStart = (e) => {
+      startY = e.touches[0].clientY;
+    };
+    const onTouchMove = (e) => {
+      if (startY !== null && startY - e.touches[0].clientY > 10) close();
+    };
+    const onWheel = (e) => {
+      if (e.deltaY > 0) close();
+    };
+    window.addEventListener("touchstart", onTouchStart, { passive: true });
+    window.addEventListener("touchmove", onTouchMove, { passive: true });
+    window.addEventListener("wheel", onWheel, { passive: true });
+    return () => {
+      window.removeEventListener("touchstart", onTouchStart);
+      window.removeEventListener("touchmove", onTouchMove);
+      window.removeEventListener("wheel", onWheel);
+    };
+  }, [menuOpen]);
+
   return (
     <motion.header
       initial={{ opacity: 1 }}
