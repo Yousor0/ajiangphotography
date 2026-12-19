@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useLayoutEffect } from "react";
 import { motion, useScroll } from "framer-motion";
 import Navbar from "./Navbar";
 import AnimatedLetters from "./animations/AnimatedLetters";
@@ -13,7 +13,12 @@ export default function Header() {
   const prevScrollY = useRef(0); // Track previous scroll position
   const [menuOpen, setMenuOpen] = useState(false);
   const menuOpenRef = useRef(false);
-  menuOpenRef.current = menuOpen;
+  // Keep the ref in sync for the scroll listener. A layout effect runs before
+  // the browser paints, so it is already up to date when the menu's height
+  // change shifts the scroll position.
+  useLayoutEffect(() => {
+    menuOpenRef.current = menuOpen;
+  }, [menuOpen]);
   const menuBaseline = useRef(null);
 
   // Record where the page settles after the menu's 0.5s open animation.
