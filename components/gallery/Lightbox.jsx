@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faX,
@@ -28,13 +28,34 @@ function Lightbox({ images, initialIndex, onClose }) {
     });
   }, [index, images]);
 
+  // Swipe left/right anywhere in the lightbox to go next/previous.
+  const touchStart = useRef(null);
+  const onTouchStart = (e) => {
+    const t = e.touches[0];
+    touchStart.current = { x: t.clientX, y: t.clientY };
+  };
+  const onTouchEnd = (e) => {
+    if (!touchStart.current) return;
+    const t = e.changedTouches[0];
+    const dx = t.clientX - touchStart.current.x;
+    const dy = t.clientY - touchStart.current.y;
+    touchStart.current = null;
+    // Mostly-horizontal swipe of at least 50px.
+    if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    if (dx < 0) next();
+    else prev();
+  };
+
   const prev = () => setIndex((i) => Math.max(0, i - 1));
   const next = () => setIndex((i) => Math.min(images.length - 1, i + 1));
 
   useEffect(() => {
     document.body.style.overflow = "hidden";
+    // Stop a sideways swipe from triggering the browser's back/forward gesture.
+    document.documentElement.style.overscrollBehaviorX = "none";
     return () => {
       document.body.style.overflow = "";
+      document.documentElement.style.overscrollBehaviorX = "";
     };
   }, []);
 
@@ -54,11 +75,13 @@ function Lightbox({ images, initialIndex, onClose }) {
   // (and the open mobile menu) showed on top of it and took taps.
   return createPortal(
     <motion.div
-      className="fixed inset-0 bg-white z-200 grid  gap-4 pb-5  pt-10 sm:pt-9"
+      className="fixed inset-0 bg-white z-200 grid  gap-4 pb-5  pt-10 sm:pt-9 touch-pan-y"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.25, ease: "easeOut" }}
+      onTouchStart={onTouchStart}
+      onTouchEnd={onTouchEnd}
     >
       {/* Header */}
       <div className="flex flex-col  items-center px-0 sm:flex-row sm:items-end sm:px-20 w-screen">
@@ -69,17 +92,6 @@ function Lightbox({ images, initialIndex, onClose }) {
             className="ease-in-out"
           />
         </h1>
-        <motion.span
-          className="flex cursor-pointer text-[#545454] items-center lowercase hover:text-white px-4 hover:bg-neutral-900 sm:ml-auto mt-5 sm:mt-0"
-          whileHover={{ scale: 1.05, y: -3 }}
-          onClick={onClose}
-          initial={{ scale: 0.95 }}
-          animate={{ scale: 1 }}
-          transition={{ duration: 0.25, ease: "easeOut" }}
-        >
-          <FontAwesomeIcon icon={faX} className="pr-1" />
-          <span>close</span>
-        </motion.span>
       </div>
 
       {/* Image  */}
@@ -109,6 +121,15 @@ function Lightbox({ images, initialIndex, onClose }) {
         >
           <FontAwesomeIcon icon={faAngleLeft} /> prev
         </motion.span>
+        <motion.button
+          type="button"
+          aria-label="Close"
+          className="flex items-center justify-center w-9 h-9 cursor-pointer text-[#545454] hover:text-white hover:bg-neutral-900"
+          whileHover={{ scale: 1.05, y: -3 }}
+          onClick={onClose}
+        >
+          <FontAwesomeIcon icon={faX} />
+        </motion.button>
         <motion.span
           className={`flex items-center lowercase pr-2 pl-4  justify-end ${hasNext ? "cursor-pointer text-[#545454] hover:text-white hover:bg-neutral-900" : "text-neutral-300 cursor-default"}`}
           whileHover={hasNext ? { scale: 1.05, y: -3 } : {}}
