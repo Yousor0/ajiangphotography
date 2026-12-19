@@ -6,7 +6,7 @@ export const metadata = { title: "Travel" };
 export const revalidate = 300;
 
 export default async function Page() {
-  const images = await getImagesFromSubfolder("people/colorado");
+  const images = await getImagesFromSubfolder("travel");
   return (
     <PageShell>
       <MasonryGrid images={images} />
