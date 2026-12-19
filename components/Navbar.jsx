@@ -3,7 +3,7 @@
 import { motion, AnimatePresence } from "framer-motion";
 import Button from "./Button";
 import { useState } from "react";
-import { FaBars, FaTimes } from "react-icons/fa";
+import { Menu, X } from "lucide-react";
 import { usePathname } from "next/navigation";
 
 export default function Navbar({ open, setOpen }) {
@@ -40,7 +40,7 @@ export default function Navbar({ open, setOpen }) {
           <span className="relative">
             {open ? "Close" : "Menu"}
             <span className="absolute left-full top-1/2 -translate-y-1/2 ml-2 flex">
-              {open ? <FaTimes /> : <FaBars />}
+              {open ? <X size="1em" /> : <Menu size="1em" />}
             </span>
           </span>
         </button>

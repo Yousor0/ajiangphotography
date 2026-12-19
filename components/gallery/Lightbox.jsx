@@ -1,12 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {
-  faX,
-  faAngleRight,
-  faAngleLeft,
-} from "@fortawesome/free-solid-svg-icons";
+import { X, ChevronLeft, ChevronRight } from "lucide-react";
 import AnimatedLetters from "../animations/AnimatedLetters";
 import { fullUrl } from "@/lib/imageUrls";
 import { motion } from "framer-motion";
@@ -101,7 +96,7 @@ function Lightbox({ images, initialIndex, onClose }) {
           animate={{ scale: 1 }}
           transition={{ duration: 0.25, ease: "easeOut" }}
         >
-          <FontAwesomeIcon icon={faX} className="pr-1" />
+          <X size="1em" className="mr-1" />
           <span>close</span>
         </motion.span>
       </div>
@@ -131,14 +126,14 @@ function Lightbox({ images, initialIndex, onClose }) {
           whileHover={hasPrev ? { scale: 1.05, y: -3 } : {}}
           onClick={prev}
         >
-          <FontAwesomeIcon icon={faAngleLeft} /> prev
+          <ChevronLeft size="1em" /> prev
         </motion.span>
         <motion.span
           className={`flex items-center lowercase pr-2 pl-4  justify-end ${hasNext ? "cursor-pointer text-[#545454] hover:text-white hover:bg-neutral-900" : "text-neutral-300 cursor-default"}`}
           whileHover={hasNext ? { scale: 1.05, y: -3 } : {}}
           onClick={next}
         >
-          next <FontAwesomeIcon icon={faAngleRight} />
+          next <ChevronRight size="1em" />
         </motion.span>
       </motion.div>
     </motion.div>,
