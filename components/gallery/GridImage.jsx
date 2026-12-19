@@ -1,15 +1,27 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
-import { motion, useMotionValue, useVelocity, useSpring } from "framer-motion";
+import {
+  motion,
+  useInView,
+  useMotionValue,
+  useVelocity,
+  useSpring,
+} from "framer-motion";
 import { gridUrl } from "@/lib/imageUrls";
 
-// Fallback aspect ratio when the manifest has no dimensions (3:2 landscape).
-const FALLBACK_W = 800;
-const FALLBACK_H = 533;
+// Start fetching a photo when it is this close to the viewport, so it has
+// usually finished loading by the time it scrolls into view.
+const PRELOAD_MARGIN = "400px 0px";
 
-export default function GridImage({ image, index, sizes, onClick }) {
+export default function GridImage({ image, index, aspect, sizes, style, onOpen }) {
+  const frameRef = useRef(null);
+  // Mount the <img> only once the frame is near the viewport. Photos further
+  // down the page are never requested until the visitor scrolls to them.
+  const nearViewport = useInView(frameRef, { once: true, margin: PRELOAD_MARGIN });
+  // Separate, tighter check for the reveal so the fade happens on screen.
+  const onScreen = useInView(frameRef, { once: true, amount: 0.15 });
   const [loaded, setLoaded] = useState(false);
 
   const mouseX = useMotionValue(0);
@@ -27,43 +39,65 @@ export default function GridImage({ image, index, sizes, onClick }) {
     mouseX.set(0);
   }
 
-  const hasSize = image.width && image.height;
+  function handleKeyDown(e) {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      onOpen();
+    }
+  }
+
+  const visible = loaded && onScreen;
 
   return (
-    <motion.div
-      whileHover={{
-        scale: 1.03,
-        translateY: -2,
-        boxShadow: "0px 5px 5px rgba(0,0,0,0.1)",
-      }}
-      initial={{ opacity: 0 }}
-      animate={{ opacity: loaded ? 1 : 0 }}
-      transition={{ duration: 0.25, ease: "easeInOut" }}
-      className="w-full block will-change-transform transform-gpu cursor-pointer"
-      onClick={onClick}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      style={{ rotate }}
+    <div
+      ref={frameRef}
+      // The frame holds the photo's exact shape before it loads, so nothing shifts.
+      className="relative min-w-0 bg-neutral-200/70 hover:z-10 focus-within:z-10"
+      style={{ aspectRatio: aspect, ...style }}
     >
-      {/*
-        The -grid file is already an 800px WebP, so it is served straight from R2
-        (unoptimized) instead of going through Vercel Image Optimization.
-        next/image still gives us lazy loading and width/height for no layout shift.
-      */}
-      <Image
-        src={gridUrl(image.key)}
-        alt={`Image ${index + 1}`}
-        width={hasSize ? image.width : FALLBACK_W}
-        height={hasSize ? image.height : FALLBACK_H}
-        sizes={sizes}
-        unoptimized
-        loading="lazy"
-        decoding="async"
-        draggable={false}
-        onLoad={() => setLoaded(true)}
-        onError={() => setLoaded(true)}
-        className="w-full h-auto block"
-      />
-    </motion.div>
+      <motion.div
+        role="button"
+        tabIndex={0}
+        aria-label={`Open photo ${index + 1}`}
+        whileHover={{
+          scale: 1.03,
+          translateY: -2,
+          boxShadow: "0px 5px 5px rgba(0,0,0,0.1)",
+        }}
+        className="absolute inset-0 cursor-pointer will-change-transform transform-gpu outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2 focus-visible:ring-offset-[#f1f1f1]"
+        onClick={onOpen}
+        onKeyDown={handleKeyDown}
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleMouseLeave}
+        style={{ rotate }}
+      >
+        {nearViewport && (
+          <motion.div
+            className="absolute inset-0"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: visible ? 1 : 0 }}
+            transition={{ duration: 0.45, ease: "easeOut" }}
+          >
+            {/*
+              The -grid file is already an 800px WebP, so it is served straight
+              from R2 (unoptimized) instead of going through Vercel Image Optimization.
+            */}
+            <Image
+              src={gridUrl(image.key)}
+              alt=""
+              fill
+              sizes={sizes}
+              unoptimized
+              loading="eager"
+              decoding="async"
+              draggable={false}
+              onLoad={() => setLoaded(true)}
+              onError={() => setLoaded(true)}
+              className="object-cover"
+            />
+          </motion.div>
+        )}
+      </motion.div>
+    </div>
   );
 }
