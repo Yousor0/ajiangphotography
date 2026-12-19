@@ -1,22 +1,11 @@
 import SocialMediaIcon from "@/components/SocialMediaIcon";
 import Button from "@/components/Button";
-import ImageCarousel from "@/components/ImageCarousel";
 import FloatIn from "@/components/animations/FloatIn";
 import AnimatedLetters from "@/components/animations/AnimatedLetters";
-import { getAllImages } from "@/lib/images";
 
-export const revalidate = 300;
-
-const CAROUSEL_COUNT = 8;
-
-export default async function Home() {
-  const latest = await getAllImages(["home-carousel", "misc", "graphics"]);
-  const carouselImages = latest.slice(0, CAROUSEL_COUNT);
-
+export default function Home() {
   return (
     <div className="relative min-h-screen w-full px-14 overflow-hidden select-none bg-black text-white">
-      {/* Background w/ Fading Transition */}
-      <ImageCarousel images={carouselImages} />
       {/* Content*/}
       <div className="relative z-10 flex min-h-screen items-center justify-center">
         <FloatIn

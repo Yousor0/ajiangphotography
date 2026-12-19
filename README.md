@@ -92,7 +92,7 @@ ajiang-photography/
 ├── components/
 │   ├── animations/          # FloatIn, AnimatedLetters
 │   ├── gallery/             # MasonryGrid, GridImage, Lightbox
-│   └── Header, Navbar, Footer, Button, ImageCarousel, ContactForm ...
+│   └── Header, Navbar, Footer, Button, ContactForm ...
 ├── lib/
 │   ├── images.js            # Server-only manifest fetch + folder helpers
 │   └── imageUrls.js         # <key>-grid.webp / <key>-full.webp URL builders
