@@ -3,11 +3,7 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { config } from "@fortawesome/fontawesome-svg-core";
 import "@fortawesome/fontawesome-svg-core/styles.css";
-import {
-  faInstagram,
-  faGithub,
-  faLinkedin,
-} from "@fortawesome/free-brands-svg-icons";
+import { faInstagram, faLinkedin } from "@fortawesome/free-brands-svg-icons";
 import { faEnvelope } from "@fortawesome/free-regular-svg-icons";
 import { motion } from "framer-motion";
 import { useState } from "react";
@@ -29,11 +25,6 @@ export default function SocialMediaIcon({ className = "" }) {
       id: "linkedin",
       href: "https://www.linkedin.com/in/jkeshao/",
       icon: <FontAwesomeIcon icon={faLinkedin} />,
-    },
-    {
-      id: "github",
-      href: "https://github.com/Yousor0",
-      icon: <FontAwesomeIcon icon={faGithub} />,
     },
     {
       id: "email",
