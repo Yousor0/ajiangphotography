@@ -1,12 +1,12 @@
 import PageShell from "@/components/PageShell";
 import MasonryGrid from "@/components/gallery/MasonryGrid";
-import { getImagesFromFolder } from "@/lib/images";
+import { getImagesFromSubfolder } from "@/lib/images";
 
 export const metadata = { title: "Travel" };
 export const revalidate = 300;
 
 export default async function Page() {
-  const images = await getImagesFromFolder("travel");
+  const images = await getImagesFromSubfolder("people/colorado");
   return (
     <PageShell>
       <MasonryGrid images={images} />

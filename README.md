@@ -134,7 +134,7 @@ The app only reads public URLs, so it needs no R2 credentials.
 }
 ```
 
-Folders used: `people`, `travel`, `graphics` (Creative Works), `graduation` (`graduation/solos`, `graduation/groups`), `misc`. Latest Works shows everything except `misc` and `graphics`.
+Top-level folders: `people`, `graphics` (Creative Works), `graduation` (`graduation/solos/<date - name>/…`, `graduation/groups/<date - name>/…`), and optionally `misc`. Travel shows `people/colorado`. Latest Works shows everything except `misc` and `graphics`. Keys can contain spaces and `&`; each path segment is URL-encoded.
 
 ---
 
