@@ -31,9 +31,13 @@ export default function Navbar() {
       <div className={"sm:hidden flex justify-stretch w-full mb-2"}>
         <motion.button
           onClick={() => setOpen(!open)}
-          className="w-full flex items-center justify-center text-xl font-bold uppercase z-50 text-[#545454] hover:text-black duration-300 ease-in-out "
+          aria-expanded={open}
+          className="w-full grid place-items-center text-xl font-medium uppercase z-50 text-[#545454] hover:text-black transition-colors duration-300 ease-in-out"
         >
-          <AnimatePresence>
+          {/* Both labels share one grid cell so the outgoing and incoming
+              label overlap during the swap instead of stacking, which
+              made the button grow and shifted the page before settling. */}
+          <AnimatePresence initial={false}>
             {open ? (
               <motion.span
                 key="close"
@@ -43,7 +47,7 @@ export default function Navbar() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 5 }}
                 transition={{ duration: 0.2 }}
-                className="flex items-center gap-1"
+                className="col-start-1 row-start-1 flex items-center gap-1"
               >
                 Close <FaTimes className="inline align-middle ml-1" />
               </motion.span>
@@ -56,7 +60,7 @@ export default function Navbar() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 5 }}
                 transition={{ duration: 0.2 }}
-                className="flex items-center gap-1"
+                className="col-start-1 row-start-1 flex items-center gap-1"
               >
                 Menu <FaBars className="inline align-middle ml-1" />
               </motion.span>
