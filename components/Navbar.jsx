@@ -2,6 +2,7 @@
 
 import { motion, AnimatePresence } from "framer-motion";
 import Button from "./Button";
+import SocialMediaIcon from "./SocialMediaIcon";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { usePathname } from "next/navigation";
@@ -155,6 +156,9 @@ export default function Navbar({ open, setOpen }) {
                 className="flex items-center justify-center py-1 bg-neutral-600 text-white"
                 external={true}
               />
+            </div>
+            <div className="px-4 pt-2 pb-1 flex justify-center">
+              <SocialMediaIcon className="opacity-60" />
             </div>
           </motion.div>
         )}
