@@ -11,10 +11,19 @@ export default function Header() {
   const [paddingTop, setPaddingTop] = useState(80);
   const { scrollY } = useScroll();
   const prevScrollY = useRef(0); // Track previous scroll position
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuOpenRef = useRef(false);
+  menuOpenRef.current = menuOpen;
 
   useEffect(() => {
     return scrollY.on("change", (latest) => {
-      if (latest <= 0) {
+      if (menuOpenRef.current) {
+        // Opening the mobile menu makes this sticky header taller, and the
+        // browser shifts the scroll position to compensate. That shift looked
+        // like "scrolling down" and hid the whole header. Keep it visible
+        // while the menu is open.
+        setHidden(false);
+      } else if (latest <= 0) {
         // Always visible at top
         setHidden(false);
       } else if (latest > prevScrollY.current) {
@@ -54,7 +63,7 @@ export default function Header() {
           </motion.h1>
         </Link>
         <div className="mt-4 mb-6 w-full flex flex-col items-stretch sm:ml-auto sm:w-auto sm:items-end sm:mb-0">
-          <Navbar />
+          <Navbar open={menuOpen} setOpen={setMenuOpen} />
         </div>
       </div>
     </motion.header>

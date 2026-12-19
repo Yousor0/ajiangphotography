@@ -6,7 +6,7 @@ import { useState } from "react";
 import { FaBars, FaTimes } from "react-icons/fa";
 import { usePathname } from "next/navigation";
 
-export default function Navbar() {
+export default function Navbar({ open, setOpen }) {
   // Location Checker ---------------------------------------
   const pathname = usePathname();
 
@@ -21,7 +21,6 @@ export default function Navbar() {
   const isContact = pathname === "/contact";
   const isGraphics = pathname === "/creativeworks";
 
-  const [open, setOpen] = useState(false);
   const [gradHover, setGradHover] = useState(false);
   const [gradClick, setGradClick] = useState(false);
 
