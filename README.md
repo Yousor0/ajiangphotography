@@ -83,8 +83,8 @@ The navigation header hides when scrolling down and reappears when scrolling up,
 ajiang-photography/
 ├── app/                     # Routes (App Router)
 │   ├── layout.jsx           # Fonts (next/font), metadata, global CSS
-│   ├── page.jsx             # Home
-│   ├── latestworks/  people/  travel/  creativeworks/
+│   ├── latestworks/         # / redirects here (see next.config.mjs)
+│   ├── people/  travel/  creativeworks/
 │   ├── graduation/          # /graduation, /graduation/solos, /graduation/groups
 │   ├── about/  contact/
 │   ├── not-found.jsx        # Real 404s

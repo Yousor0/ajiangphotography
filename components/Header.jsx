@@ -41,7 +41,7 @@ export default function Header() {
       className="pt-10 sm:pt-15 pb-0 sm:pb-10 flex flex-col gap-3 bg-white left-0 w-full z-50 shadow-sm"
     >
       <div className="flex flex-col gap-1 sm:flex-wrap px-0 items-center sm:flex-row sm:items-end sm:px-20">
-        <Link href="/">
+        <Link href="/latestworks">
           <motion.h1
             whileTap={{ scale: 0.95 }}
             className="text-6xl sm:text-6xl md:text-7xl font-bold uppercase text-left text-black"
