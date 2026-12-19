@@ -47,7 +47,7 @@ Every photo has exactly two files in R2, next to each other:
 | `<key>-grid.webp`  | 800px, WebP q80                         | Masonry grid     |
 | `<key>-full.webp`  | 2400px (or source width if narrower), WebP q88 | Lightbox |
 
-`<key>` is the photo's path without an extension, e.g. `graduation/solos/IMG_0001`. Images are served straight from R2 (`next/image` with `unoptimized`), so Vercel Image Optimization is never billed for already-optimized files.
+`<key>` is the photo's path without the `-grid`/`-full` suffix, e.g. `graduation/solos/2026-07-29 - Hunter/graduation-solo-hunter-001`. File names follow `{folder}-{subfolder}-{session}-{###}`; folders without a subfolder or session drop those parts (`people/people-001`, `travel/colorado/travel-colorado-001`). Images are served straight from R2 (`next/image` with `unoptimized`), so Vercel Image Optimization is never billed for already-optimized files.
 
 ### Responsive Masonry Grid
 
