@@ -58,7 +58,12 @@ export default function MasonryGrid({ images, layout = "default" }) {
     return justifyRows(aspects, width, target, GAP);
   }, [width, aspects, counts]);
 
-  const open = (i) => setSelectedIndex(i);
+  // No lightbox on mobile (below Tailwind's sm breakpoint, 640px):
+  // tapping a photo does nothing there.
+  const open = (i) => {
+    if (window.matchMedia("(max-width: 639px)").matches) return;
+    setSelectedIndex(i);
+  };
 
   return (
     <MotionConfig reducedMotion="user">
