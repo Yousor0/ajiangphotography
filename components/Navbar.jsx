@@ -35,9 +35,10 @@ export default function Navbar({ open, setOpen }) {
           className="w-full flex items-center justify-center text-xl font-medium uppercase z-50 text-[#545454] hover:text-black transition-colors duration-300 ease-in-out"
         >
           {/* Label swaps instantly, with no motion, so the button never moves.
-              The icon hangs off the right of the word so the word itself is
-              centred under the title, not the word + icon together. */}
-          <span className="relative">
+              The icon hangs off the right of the word. Centring the word
+              alone moved it 14px right of the original (word + icon centred);
+              Andrew wanted half that, so pull it back 7px. */}
+          <span className="relative -translate-x-[7px]">
             {open ? "Close" : "Menu"}
             <span className="absolute left-full top-1/2 -translate-y-1/2 ml-2 flex">
               {open ? <FaTimes /> : <FaBars />}
