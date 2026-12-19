@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+@theme inline {
+  --font-nav: var(--font-general-sans), "General Sans", sans-serif;
+}
+
 * {
   box-sizing: border-box;
   user-select: none;

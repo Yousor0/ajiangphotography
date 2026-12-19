@@ -26,7 +26,7 @@ export default function Navbar() {
   const [gradClick, setGradClick] = useState(false);
 
   return (
-    <nav>
+    <nav className="font-nav">
       {/* Mobile Menu Button */}
       <div className={"sm:hidden flex justify-stretch w-full mb-2"}>
         <motion.button
