@@ -86,8 +86,9 @@ export default function Header() {
 
   return (
     <motion.header
-      initial={{ opacity: 1 }}
-      animate={{ opacity: hidden ? 0 : 1 }}
+      // Slide up out of view when hidden, slide back down when shown.
+      initial={{ y: 0 }}
+      animate={{ y: hidden ? "-100%" : 0 }}
       style={{
         position: "sticky",
         top: 0,
