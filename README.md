@@ -47,7 +47,7 @@ Every photo has exactly two files in R2, next to each other:
 | `<key>-grid.webp`  | 800px, WebP q80                         | Masonry grid     |
 | `<key>-full.webp`  | 2400px (or source width if narrower), WebP q88 | Lightbox |
 
-`<key>` is the photo's path without an extension, e.g. `graduation/solos/IMG_0001`. Images are served straight from R2 (`next/image` with `unoptimized`), so Vercel Image Optimization is never billed for already-optimized files.
+`<key>` is the photo's path without the `-grid`/`-full` suffix, e.g. `graduation/solos/2026-07-29/graduation-solo-20260729-001`. File names follow `{folder}-{subfolder}-{session}-{###}`, where a graduation session is its shoot date (with `b`, `c` … when two sessions share a date), so no client names appear in URLs; folders without a subfolder or session drop those parts (`people/people-001`, `travel/colorado/travel-colorado-001`). Images are served straight from R2 (`next/image` with `unoptimized`), so Vercel Image Optimization is never billed for already-optimized files.
 
 ### Responsive Masonry Grid
 
@@ -134,7 +134,7 @@ The app only reads public URLs, so it needs no R2 credentials.
 }
 ```
 
-Top-level folders: `people`, `graphics` (Creative Works), `graduation` (`graduation/solos/<date - name>/…`, `graduation/groups/<date - name>/…`), and optionally `misc`. Travel shows `people/colorado`. Latest Works shows everything except `misc` and `graphics`. Keys can contain spaces and `&`; each path segment is URL-encoded.
+Top-level folders: `people`, `travel`, `graphics` (Creative Works), `graduation` (`graduation/solos/<date>/…`, `graduation/groups/<date>/…`), and optionally `misc`. Travel shows the `travel` folder. Latest Works shows everything except `misc` and `graphics`. Each path segment is URL-encoded.
 
 ---
 
