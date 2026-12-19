@@ -6,7 +6,7 @@ import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { usePathname } from "next/navigation";
 
-export default function Navbar() {
+export default function Navbar({ open, setOpen }) {
   // Location Checker ---------------------------------------
   const pathname = usePathname();
 
@@ -21,7 +21,6 @@ export default function Navbar() {
   const isContact = pathname === "/contact";
   const isGraphics = pathname === "/creativeworks";
 
-  const [open, setOpen] = useState(false);
   const [gradHover, setGradHover] = useState(false);
   const [gradClick, setGradClick] = useState(false);
 
@@ -29,40 +28,22 @@ export default function Navbar() {
     <nav className="font-nav">
       {/* Mobile Menu Button */}
       <div className={"sm:hidden flex justify-stretch w-full mb-2"}>
-        <motion.button
+        <button
+          type="button"
           onClick={() => setOpen(!open)}
-          className="w-full flex items-center justify-center text-xl font-bold uppercase z-50 text-[#545454] hover:text-black duration-300 ease-in-out "
+          aria-expanded={open}
+          className="w-full flex items-center justify-center text-xl font-medium uppercase z-50 text-[#545454] hover:text-black transition-colors duration-300 ease-in-out"
         >
-          <AnimatePresence>
-            {open ? (
-              <motion.span
-                key="close"
-                whileHover={{ scale: 1.05, y: -3 }}
-                whileTap={{ scale: 1 }}
-                initial={{ opacity: 0, y: -5 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: 5 }}
-                transition={{ duration: 0.2 }}
-                className="flex items-center gap-1"
-              >
-                Close <X size="1em" className="inline align-middle ml-1" />
-              </motion.span>
-            ) : (
-              <motion.span
-                key="menu"
-                whileHover={{ scale: 1.05, y: -3 }}
-                whileTap={{ scale: 1 }}
-                initial={{ opacity: 0, y: -5 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: 5 }}
-                transition={{ duration: 0.2 }}
-                className="flex items-center gap-1"
-              >
-                Menu <Menu size="1em" className="inline align-middle ml-1" />
-              </motion.span>
-            )}
-          </AnimatePresence>
-        </motion.button>
+          {/* Label swaps instantly, with no motion, so the button never moves.
+              The icon hangs off the right of the word so the word itself is
+              centred under the title, not the word + icon together. */}
+          <span className="relative">
+            {open ? "Close" : "Menu"}
+            <span className="absolute left-full top-1/2 -translate-y-1/2 ml-2 flex">
+              {open ? <X size="1em" /> : <Menu size="1em" />}
+            </span>
+          </span>
+        </button>
       </div>
 
       {/* Collapsible Mobile Menu (pushes content down) */}
