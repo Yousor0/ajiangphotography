@@ -29,44 +29,22 @@ export default function Navbar() {
     <nav className="font-nav">
       {/* Mobile Menu Button */}
       <div className={"sm:hidden flex justify-stretch w-full mb-2"}>
-        <motion.button
+        <button
+          type="button"
           onClick={() => setOpen(!open)}
           aria-expanded={open}
-          className="w-full grid place-items-center text-xl font-medium uppercase z-50 text-[#545454] hover:text-black transition-colors duration-300 ease-in-out"
+          className="w-full flex items-center justify-center text-xl font-medium uppercase z-50 text-[#545454] hover:text-black transition-colors duration-300 ease-in-out"
         >
-          {/* Both labels share one grid cell so the outgoing and incoming
-              label overlap during the swap instead of stacking, which
-              made the button grow and shifted the page before settling. */}
-          <AnimatePresence initial={false}>
+          {/* Label swaps instantly, with no motion, so the button never moves. */}
+          <span className="flex items-center gap-1">
+            {open ? "Close" : "Menu"}
             {open ? (
-              <motion.span
-                key="close"
-                whileHover={{ scale: 1.05, y: -3 }}
-                whileTap={{ scale: 1 }}
-                initial={{ opacity: 0, y: -5 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: 5 }}
-                transition={{ duration: 0.2 }}
-                className="col-start-1 row-start-1 flex items-center gap-1"
-              >
-                Close <FaTimes className="inline align-middle ml-1" />
-              </motion.span>
+              <FaTimes className="inline align-middle ml-1" />
             ) : (
-              <motion.span
-                key="menu"
-                whileHover={{ scale: 1.05, y: -3 }}
-                whileTap={{ scale: 1 }}
-                initial={{ opacity: 0, y: -5 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: 5 }}
-                transition={{ duration: 0.2 }}
-                className="col-start-1 row-start-1 flex items-center gap-1"
-              >
-                Menu <FaBars className="inline align-middle ml-1" />
-              </motion.span>
+              <FaBars className="inline align-middle ml-1" />
             )}
-          </AnimatePresence>
-        </motion.button>
+          </span>
+        </button>
       </div>
 
       {/* Collapsible Mobile Menu (pushes content down) */}
