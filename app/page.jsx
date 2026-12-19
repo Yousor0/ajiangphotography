@@ -10,7 +10,7 @@ export default function Home() {
       <div className="relative z-10 flex min-h-screen items-center justify-center">
         <FloatIn
           stagger={0.3}
-          delay={5}
+          delay={0.3}
           className="gap-5 mx-auto w-full max-w-7xl flex flex-col px-6 py-8 sm:px-10 sm:py-12 lg:px-24 lg:py-20"
         >
           {/* Title */}
